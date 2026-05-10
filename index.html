@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gelukkige Moederdag 💐</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #e8637a;
+      --blush: #f9d5dc;
+      --cream: #fff8f5;
+      --deep: #7a2d3e;
+      --gold: #d4a853;
+      --text: #3a1c25;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Petal background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, #f9d5dc55 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 90% 80%, #e8637a22 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, #fff0ee 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -60px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 520px;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn .6s ease;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card base */
+    .card {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 8px 48px rgba(122,45,62,.12), 0 2px 8px rgba(232,99,122,.08);
+      border: 1.5px solid rgba(232,99,122,.15);
+      width: 100%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--deep);
+      line-height: 1.2;
+      margin-bottom: .5rem;
+    }
+    h1 em { color: var(--rose); font-style: italic; }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #b07080;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      letter-spacing: .04em;
+    }
+
+    .emoji-big { font-size: 3.5rem; display: block; margin-bottom: 1rem; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Input */
+    input[type="text"] {
+      width: 100%;
+      padding: 1rem 1.4rem;
+      border: 2px solid var(--blush);
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-family: 'Lato', sans-serif;
+      outline: none;
+      background: var(--cream);
+      color: var(--text);
+      text-align: center;
+      transition: border-color .3s;
+      margin-bottom: 1.5rem;
+    }
+    input[type="text"]:focus { border-color: var(--rose); }
+    input[type="text"]::placeholder { color: #c8a0a8; }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(135deg, var(--rose), var(--deep));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: .9rem 2.5rem;
+      font-size: 1rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(232,99,122,.35);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,99,122,.45); }
+    .btn:active { transform: translateY(0); }
+
+    /* Envelopes grid */
+    .envelopes {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .envelope {
+      width: 110px;
+      height: 90px;
+      background: linear-gradient(145deg, #f9d5dc, #f0b0bc);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform .3s, box-shadow .3s;
+      box-shadow: 0 4px 16px rgba(232,99,122,.2);
+      border: 1.5px solid rgba(255,255,255,.7);
+    }
+    .envelope:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 12px 32px rgba(232,99,122,.3); }
+    .envelope.opened { background: linear-gradient(145deg, #fff0ee, #fde8ed); cursor: default; }
+    .envelope.opened:hover { transform: none; }
+
+    .envelope-lid {
+      font-size: 2rem;
+      transition: transform .4s;
+    }
+    .envelope.opened .envelope-lid { transform: translateY(-4px); }
+    .envelope-label {
+      font-size: .7rem;
+      color: var(--deep);
+      margin-top: .3rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Message card */
+    .message-card {
+      display: none;
+      background: rgba(255,255,255,.95);
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      margin-top: 1.2rem;
+      border: 1.5px solid var(--blush);
+      box-shadow: 0 4px 24px rgba(122,45,62,.08);
+      animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+      text-align: left;
+    }
+    .message-card.visible { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .message-card .gif-area {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .message-card p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .message-card .heart-sign {
+      text-align: right;
+      margin-top: .8rem;
+      color: var(--rose);
+      font-size: .9rem;
+      font-family: 'Lato', sans-serif;
+      font-style: normal;
+      letter-spacing: .05em;
+    }
+
+    /* Confetti */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+    .conf {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confFall linear forwards;
+    }
+    @keyframes confFall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Name highlight */
+    #displayName { color: var(--rose); font-style: italic; }
+
+    /* Decorative divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin: 1.5rem 0;
+      color: var(--rose);
+      opacity: .5;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    .back-btn {
+      background: none;
+      border: 1.5px solid var(--blush);
+      color: #b07080;
+      border-radius: 50px;
+      padding: .6rem 1.6rem;
+      font-size: .85rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all .2s;
+      font-family: 'Lato', sans-serif;
+    }
+    .back-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+    .greeting-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--deep);
+      margin-bottom: .3rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div class="petals" id="petals"></div>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- SCREEN 1: Name input -->
+<div class="screen active" id="screen1">
+  <div class="card">
+    <span class="emoji-big">🌸</span>
+    <h1>Hallo, lieve <em>mama</em>!</h1>
+    <p class="subtitle">Er is een verassing voor jou klaar&nbsp;💕</p>
+    <div class="divider">✿</div>
+    <p style="margin-bottom:1.2rem; font-size:.95rem; color:#b07080; font-weight:300;">Wat is jouw naam?</p>
+    <input type="text" id="nameInput" placeholder="Schrijf jouw naam hier..." maxlength="30"/>
+    <button class="btn" onclick="goToMessages()">Verder &rarr;</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: Envelopes -->
+<div class="screen" id="screen2">
+  <div class="card">
+    <span class="emoji-big">💌</span>
+    <h1 class="greeting-name">Lieve <span id="displayName"></span>,</h1>
+    <p class="subtitle">Er zijn berichten voor jou! Klik op een envelop om die te openen.</p>
+    <div class="divider">✿</div>
+
+    <div class="envelopes">
+      <div class="envelope" id="env1" onclick="openMessage(1)">
+        <span class="envelope-lid">💌</span>
+        <span class="envelope-label">Bericht 1</span>
+      </div>
+      <div class="envelope" id="env2" onclick="openMessage(2)">
+        <span class="envelope-lid">💌</span>
+        <span class="envelope-label">Bericht 2</span>
+      </div>
+      <div class="envelope" id="env3" onclick="openMessage(3)">
+        <span class="envelope-lid">💌</span>
+        <span class="envelope-label">Bericht 3</span>
+      </div>
+    </div>
+
+    <!-- Message 1 -->
+    <div class="message-card" id="msg1">
+      <img class="gif-area" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTNhOXBpcGo3ZGQydjNtbXN4OXdoYjduMXZvajdkNzRlN2pha2lrMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0MYGb1LuZ3n7dRnO/giphy.gif" alt="gif bloemen"/>
+      <p>"Jij bent de mooiste mama ter wereld. Elke dag maak jij alles beter met jouw liefde en warmte. Bedankt voor alles wat je doet — groot en klein."</p>
+      <div class="heart-sign">Met al mijn liefde ❤️</div>
+    </div>
+
+    <!-- Message 2 -->
+    <div class="message-card" id="msg2">
+      <img class="gif-area" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2ZvcXZlMWltdjVzY3MycHNtdzZtanhmbjZ4aTNqdHpuajIwbGZjdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26BRuo6sLetdllPAQ/giphy.gif" alt="gif knuffel"/>
+      <p>"Weet je wat zo bijzonder aan jou is? Hoe jij altijd voor ons klaarstaat, zonder te vragen. Jij bent onze stille kracht en ons grootste geluk."</p>
+      <div class="heart-sign">Van jou voor altijd 🌷</div>
+    </div>
+
+    <!-- Message 3 -->
+    <div class="message-card" id="msg3">
+      <img class="gif-area" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExazdhNWQxcXcwcDE0MnY1c3p1OWZhN3VrcGZsNDdnMHFkeWVna3ZmeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKSjRrfIPjeiVyM/giphy.gif" alt="gif vrolijk"/>
+      <p>"Op deze mooie dag wil ik gewoon zeggen: ik ben zo blij dat jij mijn mama bent. Gelukkige Moederdag, lieve mama! 🎉 Geniet van elke minuut vandaag!"</p>
+      <div class="heart-sign">Voor altijd jouw kindje 🌸</div>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">← Terug</button>
+  </div>
+</div>
+
+<script>
+  // --- Falling petals ---
+  const petalEl = document.getElementById('petals');
+  const petalChars = ['🌸','🌺','🌷','✿','❀','💮'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalChars[Math.floor(Math.random() * petalChars.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (.8 + Math.random() * 1) + 'rem';
+    petalEl.appendChild(p);
+  }
+
+  // --- Confetti ---
+  function launchConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    const colors = ['#e8637a','#f9d5dc','#d4a853','#7a2d3e','#f0b0bc','#fde8ed'];
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement('div');
+      c.className = 'conf';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.width = (6 + Math.random() * 10) + 'px';
+      c.style.height = (6 + Math.random() * 10) + 'px';
+      c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+      c.style.animationDelay = (Math.random() * .8) + 's';
+      container.appendChild(c);
+    }
+    setTimeout(() => container.innerHTML = '', 5000);
+  }
+
+  // --- Navigation ---
+  function goToMessages() {
+    const name = document.getElementById('nameInput').value.trim();
+    if (!name) {
+      document.getElementById('nameInput').focus();
+      document.getElementById('nameInput').style.borderColor = '#e8637a';
+      setTimeout(() => document.getElementById('nameInput').style.borderColor = '', 1000);
+      return;
+    }
+    document.getElementById('displayName').textContent = name;
+    document.getElementById('screen1').classList.remove('active');
+    document.getElementById('screen2').classList.add('active');
+    launchConfetti();
+  }
+
+  function goBack() {
+    document.getElementById('screen2').classList.remove('active');
+    document.getElementById('screen1').classList.add('active');
+    // reset envelopes
+    [1,2,3].forEach(n => {
+      document.getElementById('env'+n).classList.remove('opened');
+      document.getElementById('msg'+n).classList.remove('visible');
+    });
+  }
+
+  function openMessage(n) {
+    const env = document.getElementById('env'+n);
+    const msg = document.getElementById('msg'+n);
+    if (env.classList.contains('opened')) return;
+    env.classList.add('opened');
+    msg.classList.add('visible');
+    launchConfetti();
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Enter key support
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') goToMessages();
+  });
+</script>
+</body>
+</html>
